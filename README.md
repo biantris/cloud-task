@@ -8,6 +8,23 @@ Abra a raiz no VS Code com Node.js 24 e npm. Na primeira instalação, execute `
 
 Rode `npm run lint`, `npm test` e `npm run build` ou selecione **Tasks → Run Task → CloudTask validar**. O build verifica tipos e grava a aplicação em `apps/frontend/dist`.
 
+## Rodar com Django e PostgreSQL
+
+Com Docker Desktop aberto, execute na raiz:
+
+```bash
+export POSTGRES_PASSWORD=cloudtask-local
+export DJANGO_SECRET_KEY=cloudtask-local-dev-only
+docker compose up -d --wait db
+python3 -m venv .venv
+.venv/bin/pip install -r apps/backend/requirements.txt
+.venv/bin/python apps/backend/manage.py migrate
+.venv/bin/python apps/backend/manage.py test tasks
+.venv/bin/python apps/backend/manage.py runserver 127.0.0.1:8000
+```
+
+Em outro terminal, rode `VITE_TASKS_API=django npm run dev`. O Vite encaminha `/api` para o Django, e as tarefas ficam no volume do PostgreSQL. A API desta etapa é local e ainda não tem autenticação, organizações ou projetos. Sem a variável, o front-end abre a demonstração em memória.
+
 ## Onde trabalhar
 
 - [Arquitetura e evolução para GCP](docs/architecture.md) descreve a integração futura com Django REST Framework.

@@ -8,7 +8,7 @@ Organizar autenticação, organizações e projetos em features/auth, features/o
 
 ## Integração planejada
 
-Substituir a implementação em features/tasks/api por um adaptador para Django REST Framework em /api/v1/tasks. Confirmar paginação, campos, status e autenticação com o backend antes da troca. Validar permissões no Django e persistir no PostgreSQL.
+O adaptador Django está disponível com VITE_TASKS_API=django. GET e POST usam /api/v1/tasks/ e PATCH de status usa /api/v1/tasks/<uuid>/. O PostgreSQL guarda os dados. Paginação, autenticação e permissões por projeto ficam para a próxima etapa de produto.
 
 ## Evolução prevista
 

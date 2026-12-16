@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
-import { tasksApi } from '../api/tasks.api'
+import { tasksApi, usesBackend } from '../api/tasks.api'
 import type { Stage } from '../types/task'
 
 export function useTasks() {
   const client = useQueryClient()
-  const queryKey = ['tasks', 'demo']
+  const queryKey = ['tasks', usesBackend ? 'django' : 'demo']
   const refresh = () => client.invalidateQueries({ queryKey })
   const query = useQuery({ queryKey, queryFn: tasksApi.list })
   const add = useMutation({ mutationFn: tasksApi.add, onSuccess: refresh })

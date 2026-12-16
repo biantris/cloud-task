@@ -1,7 +1,7 @@
 # CloudTask GCP
 
 Leia README.md e docs/task-plan.md. Para Vue, consulte apps/frontend/AGENTS.md.
-O escopo atual é o front-end. A evolução para Django e GCP está em docs/architecture.md.
+O escopo atual inclui o front-end e a API local de tarefas. A evolução para GCP está em docs/architecture.md.
 
 - Delimite a tarefa pelos critérios de aceite. Registre dúvidas que afetem a regra de negócio.
 - No fluxo em dupla, Codex planeja e revisa. Copilot implementa. Evite duas edições simultâneas no mesmo arquivo.

@@ -20,6 +20,8 @@ dist-ssr
 .env.*
 !.env.example
 coverage/
+__pycache__/
+.venv/
 .idea
 .DS_Store
 *.suo

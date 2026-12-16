@@ -23,4 +23,30 @@ export function createDemoApi() {
   }
 }
 
-export const tasksApi = createDemoApi()
+export const usesBackend = import.meta.env.VITE_TASKS_API === 'django'
+
+async function request(path = '', options?: RequestInit) {
+  const response = await fetch(`/api/v1/tasks/${path}`, options)
+  if (!response.ok) throw new Error(`Falha na API (${response.status}).`)
+  return response
+}
+
+export const tasksApi = usesBackend ? {
+  async list(): Promise<Task[]> {
+    return (await request()).json()
+  },
+  async add(title: string) {
+    await request('', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title }),
+    })
+  },
+  async move(id: string, stage: Stage) {
+    await request(`${encodeURIComponent(id)}/`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stage }),
+    })
+  },
+} : createDemoApi()

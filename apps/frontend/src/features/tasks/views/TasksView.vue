@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { usesBackend } from '../api/tasks.api'
 import TaskCard from '../components/TaskCard.vue'
 import { useTasks } from '../composables/useTasks'
 import { useTaskStore } from '../stores/task.store'
@@ -24,10 +25,10 @@ function submit() {
 
 <template>
   <h1 class="text-3xl font-bold tracking-tight">Quadro de tarefas</h1>
-  <p class="mt-2 text-slate-600">Ao recarregar a página, o quadro volta aos exemplos iniciais.</p>
+  <p v-if="!usesBackend" class="mt-2 text-slate-600">Ao recarregar a página, o quadro volta aos exemplos iniciais.</p>
   <div class="my-8 flex flex-wrap justify-between gap-4">
     <form class="flex min-w-0 flex-wrap gap-2" @submit.prevent="submit">
-      <input v-model="title" aria-label="Título da tarefa" placeholder="Nova tarefa" required
+      <input v-model="title" aria-label="Título da tarefa" placeholder="Nova tarefa" required maxlength="255"
         :disabled="add.isPending.value" class="min-w-0 rounded-lg border border-slate-300 bg-white px-4 py-2">
       <button class="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white disabled:opacity-60"
         :disabled="!title.trim() || add.isPending.value">+ Adicionar</button>

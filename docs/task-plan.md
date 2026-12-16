@@ -1,6 +1,13 @@
 # Quadro local de tarefas
 
-Implementação inicial concluída. Revisão visual pendente.
+## Etapa atual — persistência local
+
+- Listar e criar tarefas pela API Django, com validação de título e status inicial A fazer.
+- Atualizar o status e recuperar a alteração em nova consulta ao PostgreSQL.
+- Manter a demonstração disponível quando VITE_TASKS_API não estiver configurada.
+- Validar migrações e testes da API antes de avançar para serviços assíncronos.
+
+Implementação inicial concluída. O teste funcional no navegador confirmou criação, busca, mudança de coluna, rejeição de títulos em branco e recarga. A revisão de teclado e de largura de 360 px continua pendente.
 
 ## Escopo e aceite
 
