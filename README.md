@@ -105,6 +105,9 @@ Abra **[http://127.0.0.1:8080/tarefas](http://127.0.0.1:8080/tarefas)**.
 | API via Nginx | `http://127.0.0.1:8080/api/v1/tasks/` |
 | api — Django | Porta 8000 na rede interna do Compose |
 | db — PostgreSQL | `127.0.0.1:5432` |
+O Redis fica na rede interna do Compose. A API mantém a lista de tarefas em cache por até 60 segundos e invalida a versão anterior depois de confirmar uma criação ou mudança de status no PostgreSQL. Ao rodar o Django no host sem `REDIS_URL`, a lista é consultada diretamente no banco.
+
+## Rodar Vue e Django no host
 
 Comandos de operação:
 

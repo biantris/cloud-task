@@ -7,6 +7,17 @@ INSTALLED_APPS = ["django.contrib.auth", "django.contrib.contenttypes", "rest_fr
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 
+REDIS_URL = os.environ.get("REDIS_URL")
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": REDIS_URL,
+        "KEY_PREFIX": "cloudtask",
+    } if REDIS_URL else {
+        "BACKEND": "django.core.cache.backends.dummy.DummyCache",
+    },
+}
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
