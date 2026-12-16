@@ -8,7 +8,19 @@ Abra a raiz no VS Code com Node.js 24 e npm. Na primeira instalação, execute `
 
 Rode `npm run lint`, `npm test` e `npm run build` ou selecione **Tasks → Run Task → CloudTask validar**. O build verifica tipos e grava a aplicação em `apps/frontend/dist`.
 
-## Rodar com Django e PostgreSQL
+## Rodar tudo com Docker Compose
+
+Com o Docker Desktop aberto, execute na raiz:
+
+```bash
+export POSTGRES_PASSWORD=cloudtask-local
+docker compose up -d --build --wait
+docker compose exec -T api python manage.py test tasks
+```
+
+Abra o quadro em http://127.0.0.1:8080/tarefas. O Nginx serve o Vue e encaminha as chamadas para o Django. O Django aplica as migrações na inicialização e usa o volume `cloudtask_pg` para persistência. Use a senha já configurada se o volume existir.
+
+## Rodar Vue e Django no host
 
 Com Docker Desktop aberto, execute na raiz:
 
