@@ -1,0 +1,1 @@
+Leia AGENTS.md, apps/frontend/AGENTS.md e docs/task-plan.md antes de implementar no CloudTask. Siga o escopo da tarefa ativa e informe os critérios atendidos, os arquivos alterados e o resultado das verificações.

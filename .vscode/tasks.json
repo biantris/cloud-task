@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "dev",
+      "label": "CloudTask dev",
+      "problemMatcher": []
+    },
+    {
+      "type": "npm",
+      "script": "lint",
+      "label": "CloudTask lint",
+      "problemMatcher": []
+    },
+    {
+      "type": "npm",
+      "script": "test",
+      "label": "CloudTask test",
+      "problemMatcher": []
+    },
+    {
+      "type": "npm",
+      "script": "build",
+      "label": "CloudTask build",
+      "problemMatcher": []
+    },
+    {
+      "label": "CloudTask validar",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "CloudTask lint",
+        "CloudTask test",
+        "CloudTask build"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

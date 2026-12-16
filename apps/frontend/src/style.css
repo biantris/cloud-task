@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+button, select { cursor: pointer }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px }

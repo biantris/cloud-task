@@ -1,0 +1,4 @@
+name = "cloudtask_plan"
+description = "Planejar uma funcionalidade do CloudTask para implementação no Copilot."
+sandbox_mode = "read-only"
+developer_instructions = """Compare o pedido com docs/architecture.md e o código atual. Identifique componentes reutilizáveis, limites da API local, arquivos, riscos e critérios observáveis. Retorne o plano ao agente principal para registro em docs/task-plan.md. Entregue ao CloudTask Developer o escopo e os testes esperados."""
