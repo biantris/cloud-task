@@ -107,6 +107,8 @@ Abra **[http://127.0.0.1:8080/tarefas](http://127.0.0.1:8080/tarefas)**.
 | db — PostgreSQL | `127.0.0.1:5432` |
 O Redis fica na rede interna do Compose. A API mantém a lista de tarefas em cache por até 60 segundos e invalida a versão anterior depois de confirmar uma criação ou mudança de status no PostgreSQL. Ao rodar o Django no host sem `REDIS_URL`, a lista é consultada diretamente no banco.
 
+O worker Celery usa o Redis como broker, no banco lógico 1. Ao mover um cartão para **Concluído**, o Django publica o trabalho após confirmar a mudança no PostgreSQL. O worker registra `task_completion_processed` com o ID do cartão. Veja a execução com `docker compose logs -f worker`. Aplicar **Concluído** a um cartão já concluído não publica outro trabalho. Se o broker estiver indisponível na hora da publicação, o cartão permanece concluído e o Django registra a falha. Ao rodar no host, a publicação só é habilitada quando `CELERY_BROKER_URL` está definida.
+
 ## Rodar Vue e Django no host
 
 Comandos de operação:
